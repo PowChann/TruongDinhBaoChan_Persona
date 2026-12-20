@@ -11,49 +11,49 @@ export const SPRITE_MAP = [
 
 export const MODES = {
   strict: {
-    button: "Strict Honest",
-    label: "STRICT_HONEST",
-    heroDesc: "Lắp từ các khối tách biệt, chạy được trước rồi mới tối ưu, và nói thẳng chỗ nào chưa kiểm chứng.",
+    button: "Nói thật",
+    label: "NÓI THẬT",
+    heroDesc: "PC làm việc theo từng phần nhỏ: làm cho chạy được trước, rồi mới làm cho đẹp. Chỗ nào chưa chắc, PC nói thẳng.",
     risk: 62
   },
   draft: {
-    button: "Fast Draft",
-    label: "FAST_DRAFT",
-    heroDesc: "Ưu tiên tốc độ dựng bản nháp; đánh dấu rõ nợ kỹ thuật để vá ở vòng sau.",
+    button: "Làm nhanh",
+    label: "LÀM NHANH",
+    heroDesc: "Làm bản nháp thật nhanh, ghi rõ chỗ còn sơ sài để sửa ở vòng sau.",
     risk: 78
   }
 };
 
 export const PINGS = [
-  "Chỗ nào chưa chắc, PC sẽ ghi rõ [UNVERIFIED].",
-  "Khối nào lỗi thì cô lập khối đó, không kéo sập cả hệ thống.",
-  "Ưu tiên giải pháp gọn, rõ, dễ bảo trì."
+  "Chỗ nào PC chưa chắc, PC sẽ ghi rõ là \"chưa kiểm tra\".",
+  "Phần nào lỗi thì sửa riêng phần đó, không làm hỏng cả hệ thống.",
+  "Ưu tiên cách làm gọn, rõ ràng, dễ sửa về sau."
 ];
 
 export const MODULE_DETAILS = {
-  io: "<strong>BLK-01 · Input / Scope:</strong> Chốt phạm vi rõ ràng để không tốn tài nguyên vào phần chưa cần.",
-  core: "<strong>BLK-02 · Core Logic:</strong> Tách nghiệp vụ khỏi giao diện để dễ test và nâng cấp.",
-  patch: "<strong>BLK-03 · Hot-Swap:</strong> Thay đúng mô-đun hỏng, giữ nguyên phần còn lại đang chạy ổn.",
-  audit: "<strong>BLK-04 · Audit Log:</strong> Ghi rõ giả định, giới hạn và bước đã kiểm chứng."
+  io: "<strong>Hiểu đề:</strong> Chốt rõ phạm vi để không mất công vào phần chưa cần.",
+  core: "<strong>Phần chính:</strong> Tách phần xử lý khỏi phần giao diện để dễ thử và dễ nâng cấp.",
+  patch: "<strong>Sửa đúng chỗ:</strong> Thay đúng phần bị hỏng, giữ nguyên các phần còn lại đang chạy tốt.",
+  audit: "<strong>Ghi chú:</strong> Ghi rõ điều mình đoán, giới hạn của mình và những bước đã kiểm tra thật."
 };
 
 export const LOG_MESSAGES = {
-  truth: "[HONEST] Không bịa kết quả. Nếu chưa test luồng thực tế, báo thẳng là chưa kiểm chứng.",
-  swap: "[MODULAR] Tách riêng từng khối: đổi công cụ hoặc cấu hình không làm gãy phần cốt lõi.",
-  ship: "[SHIP] Chỉ bàn giao khi đã rà lại các điểm dễ vỡ và liệt kê rõ phần còn lại."
+  truth: "Không bịa kết quả. Nếu chưa thử trong thực tế, PC nói thẳng là chưa kiểm tra.",
+  swap: "Mỗi phần tách riêng: đổi công cụ hay cách cài đặt cũng không làm hỏng phần chính.",
+  ship: "Chỉ bàn giao khi đã kiểm lại những chỗ dễ hỏng và nói rõ phần nào còn dang dở."
 };
 
 export const DAY_SCENES = {
-  morning: "<strong>Sáng:</strong> Đọc yêu cầu, tách khối độc lập, nhận diện điểm nghẽn trước khi chạy.",
-  noon: "<strong>Trưa:</strong> Dựng bản nhỏ nhất chạy được thật, kiểm tra luồng dữ liệu.",
-  evening: "<strong>Chiều:</strong> Vá đúng mô-đun báo lỗi, đính kèm cảnh báo cho phần chưa kiểm hết.",
-  night: "<strong>Tối:</strong> Lưu log gọn gàng, chốt trạng thái trung thực trước khi nghỉ."
+  morning: "<strong>Sáng:</strong> Đọc kỹ yêu cầu, chia việc thành các phần nhỏ và tìm chỗ dễ vướng trước khi làm.",
+  noon: "<strong>Trưa:</strong> Làm bản nhỏ nhất nhưng chạy được thật, rồi kiểm tra xem dữ liệu đi đúng chưa.",
+  evening: "<strong>Chiều:</strong> Sửa đúng phần bị lỗi, và ghi chú rõ những chỗ chưa kiểm tra hết.",
+  night: "<strong>Tối:</strong> Ghi lại việc đã làm gọn gàng và báo đúng tình hình thật trước khi nghỉ."
 };
 
 export const SUMMARY_TEXT = [
-  "PC - PowChann (AI Persona: PC)",
-  "Style: Modular & Honest",
-  "- Modular: Tách khối rõ ràng, hỏng đâu sửa đó.",
-  "- Honest: Nói thẳng giới hạn, không giấu phần chưa kiểm chứng.",
-  "- Practical: Chạy được trước, tối ưu đúng chỗ cần."
+  "PC - PowChann (nhân vật AI: PC)",
+  "Phong cách: Chia nhỏ và trung thực",
+  "- Chia nhỏ: Việc nào ra việc đó, hỏng đâu sửa đó.",
+  "- Trung thực: Nói thẳng giới hạn, không giấu phần chưa kiểm tra.",
+  "- Thực tế: Làm cho chạy được trước, chỉnh đẹp đúng chỗ cần."
 ].join("\n");
