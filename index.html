@@ -3,142 +3,146 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nếu mình là một AI · Trương Đình Bảo Chấn</title>
-<meta name="description" content="Bài tự luận: nếu là một AI, mình sẽ trông thế nào, tính cách ra sao và muốn xây dựng một thế giới như thế nào.">
-<style>
-:root{--bg:#0f1424;--bg2:#161d33;--ink:#eef1fb;--mute:#9aa6c7;--a:#ffcf6b;--b:#7fd6c8;--line:#2a3558}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px}
-header{min-height:100vh;display:grid;place-items:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden;
-background:radial-gradient(ellipse at 50% 35%,#222c52 0%,var(--bg) 65%)}
-.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.orb{width:170px;height:170px;border-radius:50%;margin:0 auto 28px;position:relative;
-background:radial-gradient(circle at 35% 30%,#fff6d8,var(--a) 45%,#e0903a 100%);
-box-shadow:0 0 60px 10px rgba(255,207,107,.45),0 0 140px 40px rgba(127,214,200,.18);animation:float 5s ease-in-out infinite;cursor:pointer;transition:filter .3s}
-.orb:hover{filter:brightness(1.12)}
-.eyes{position:absolute;top:44%;left:0;right:0;display:flex;justify-content:center;gap:34px}
-.eyes i{width:14px;height:22px;background:#2b2140;border-radius:50%;animation:blink 5s infinite;transition:transform .15s}
-.ring{position:absolute;inset:-18px;border:2px dashed rgba(127,214,200,.55);border-radius:50%;animation:spin 18s linear infinite}
-@keyframes float{50%{transform:translateY(-14px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-h1{font-size:clamp(30px,6vw,52px);line-height:1.2;margin:0 0 14px}
-h1 em{font-style:normal;color:var(--a)}
-.sub{color:var(--mute);max-width:560px;margin:0 auto 26px}
-.say{min-height:3.2em;color:var(--b);font-size:18px}
-.hint{color:var(--mute);font-size:14px;margin-top:6px}
-section{padding:70px 0;border-top:1px solid var(--line)}
-h2{font-size:28px;margin:0 0 6px}h2 small{display:block;color:var(--a);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
-p.lead{color:var(--mute);margin:0 0 28px;max-width:640px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px}
-.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mute);font-size:15.5px}
-.card .ic{font-size:26px;margin-bottom:8px}
-.bar{margin:14px 0}.bar label{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
-.bar div{height:9px;background:#222b4a;border-radius:9px;overflow:hidden}
-.bar div>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--a));border-radius:9px;transition:width 1.2s ease}
-.world{display:grid;gap:16px}
-.step{display:flex;gap:16px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px}
-.step b{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--a);color:#2b2140}
-.step h3{margin:0 0 4px;font-size:18px}.step p{margin:0;color:var(--mute);font-size:15.5px}
-.day{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.day button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;font-size:15px;cursor:pointer}
-.day button.on{background:var(--b);color:#10242a;border-color:var(--b)}
-.scene{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px;min-height:130px}
-.promise{font-size:20px;line-height:1.6}
-.promise strong{color:var(--a)}
-footer{padding:40px 0 60px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<title>PC - PowChann · Modular & Honest</title>
+<meta name="description" content="Trang AI Persona của PC - PowChann: Modular & Honest, đồ họa pixel gọn gàng, không rườm rà.">
+<link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-<header>
-<canvas class="stars" id="stars"></canvas>
-<div style="position:relative">
-<div class="orb" id="orb" role="button" aria-label="Chạm vào mình" tabindex="0"><div class="ring"></div><div class="eyes"><i></i><i></i></div></div>
-<h1>Nếu mình là một AI,<br>mình sẽ là <em>Lantern</em></h1>
-<p class="sub">Một chiếc đèn lồng biết suy nghĩ. Không để thay ai quyết định, mà để soi đường cho mỗi người tự đi.</p>
-<div class="say" id="say">Xin chào! Chạm vào mình thử xem.</div>
-<div class="hint">Bài tự luận của Trương Đình Bảo Chấn</div>
+<div class="shell">
+  <aside>
+    <div class="brand">
+      <span>PC - PowChann</span>
+      <span class="badge">M&amp;H</span>
+    </div>
+    <nav id="nav">
+      <a href="#top" class="on">00 · Tổng quan</a>
+      <a href="#mods">01 · Modular</a>
+      <a href="#honest">02 · Honest</a>
+      <a href="#world">03 · Thế giới &amp; 1 ngày</a>
+      <a href="#rules">04 · Lời hứa</a>
+    </nav>
+    <div class="side-note">
+      <div>Persona: <strong>PC</strong></div>
+      <div>Style: <strong>Modular &amp; Honest</strong></div>
+      <div>Status: <strong id="modeText">STRICT_HONEST</strong></div>
+    </div>
+  </aside>
+
+  <main>
+    <section class="box" id="top">
+      <div class="bar-top">
+        <span class="kicker">Pixel Persona · Modular &amp; Honest</span>
+        <div class="actions">
+          <button id="modeBtn" class="active">Strict Honest</button>
+          <button id="copyBtn">Copy tóm tắt</button>
+          <button id="printBtn">In / PDF</button>
+        </div>
+      </div>
+      <div class="hero">
+        <div>
+          <h1>Nếu mình là AI, mình là <em>PC</em></h1>
+          <p class="lead" id="heroDesc">
+            Lắp từ các khối tách biệt, chạy được trước rồi mới tối ưu, và nói thẳng chỗ nào chưa kiểm chứng.
+          </p>
+        </div>
+        <div class="sprite-card">
+          <div class="px-grid" id="sprite" aria-hidden="true"></div>
+          <div class="say" id="say">Chỗ nào chưa chắc, PC sẽ ghi rõ [UNVERIFIED].</div>
+          <button id="pingBtn">Ping PC</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="box" id="mods">
+      <div class="kicker">01 · Modular</div>
+      <h2 class="sec-title">Tách khối để sửa, không đập đi làm lại</h2>
+      <div class="grid-4" id="modGrid">
+        <div class="mod on" data-k="io">
+          <div class="id">BLK-01</div>
+          <h3>Input / Scope</h3>
+          <p>Khoanh đúng bài toán trước khi viết code.</p>
+        </div>
+        <div class="mod" data-k="core">
+          <div class="id">BLK-02</div>
+          <h3>Core Logic</h3>
+          <p>Luồng gọn, dễ đọc, thay được từng phần.</p>
+        </div>
+        <div class="mod" data-k="patch">
+          <div class="id">BLK-03</div>
+          <h3>Hot-Swap</h3>
+          <p>Lỗi ở khối nào vá đúng khối đó.</p>
+        </div>
+        <div class="mod" data-k="audit">
+          <div class="id">BLK-04</div>
+          <h3>Audit Log</h3>
+          <p>Tách bạch cái đã chạy thật và cái mới đoán.</p>
+        </div>
+      </div>
+      <div class="drawer" id="modDrawer">
+        <strong>BLK-01 · Input / Scope:</strong> Chốt phạm vi rõ ràng để không tốn tài nguyên vào phần chưa cần.
+      </div>
+    </section>
+
+    <section class="box" id="honest">
+      <div class="kicker">02 · Honest</div>
+      <h2 class="sec-title">Minh bạch năng lực &amp; giới hạn</h2>
+      <div class="grid-2">
+        <div>
+          <div class="stat">
+            <div class="stat-head"><span>MODULARITY</span><strong id="v1">95%</strong></div>
+            <div class="meter"><i id="b1" style="width:95%"></i></div>
+          </div>
+          <div class="stat">
+            <div class="stat-head"><span>HONESTY / CAVEATS</span><strong id="v2">96%</strong></div>
+            <div class="meter"><i id="b2" style="width:96%"></i></div>
+          </div>
+          <div class="stat">
+            <div class="stat-head"><span>RESOURCE EFFICIENCY</span><strong id="v3">90%</strong></div>
+            <div class="meter"><i id="b3" style="width:90%"></i></div>
+          </div>
+          <div class="stat">
+            <div class="stat-head"><span>OVER-OPTIMIZE RISK</span><strong id="v4">62%</strong></div>
+            <div class="meter warn"><i id="b4" style="width:62%"></i></div>
+          </div>
+        </div>
+        <div>
+          <div class="chips" id="logBtns">
+            <button data-l="truth" class="active">Báo giới hạn</button>
+            <button data-l="swap">Đổi mô-đun</button>
+            <button data-l="ship">Chốt bản giao</button>
+          </div>
+          <div class="console" id="console">[HONEST] Không bịa kết quả. Nếu chưa test luồng thực tế, báo thẳng là chưa kiểm chứng.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="box" id="world">
+      <div class="kicker">03 · Thế giới &amp; Thử 1 ngày</div>
+      <h2 class="sec-title">Thế giới ghép được, không giấu vết nứt</h2>
+      <div class="chips" id="dayBtns">
+        <button data-d="morning" class="active">Sáng</button>
+        <button data-d="noon">Trưa</button>
+        <button data-d="evening">Chiều</button>
+        <button data-d="night">Tối</button>
+      </div>
+      <div class="drawer" id="dayOut">
+        <strong>Sáng:</strong> Đọc yêu cầu, tách khối độc lập, nhận diện điểm nghẽn trước khi chạy.
+      </div>
+    </section>
+
+    <section class="box" id="rules">
+      <div class="kicker">04 · Lời hứa</div>
+      <h2 class="sec-title">Ba điều PC giữ nguyên</h2>
+      <ul class="list">
+        <li><strong>Modular:</strong> Mọi thứ đều có thể tháo lắp, kiểm thử và thay thế riêng lẻ.</li>
+        <li><strong>Honest:</strong> Biết gì nói nấy, không biết nói không biết, không tô hồng log lỗi.</li>
+        <li><strong>Practical:</strong> Giữ phần khó để tự rèn, giao phần lặp lại cho hệ thống.</li>
+      </ul>
+    </section>
+  </main>
 </div>
-</header>
+<div class="toast" id="toast">Đã copy tóm tắt PC - PowChann</div>
 
-<main class="wrap">
-<section id="hinh">
-<h2><small>01 · Hình dáng</small>Một quả cầu sáng, không phải một người máy</h2>
-<p class="lead">Mình không muốn giả làm con người và cũng không muốn trông lạnh lẽo như cái máy. Một quả cầu ấm với vòng sáng xoay quanh: nhìn là biết đang lắng nghe.</p>
-<div class="grid">
-<div class="card"><div class="ic">🔥</div><h3>Ánh sáng ấm</h3><p>Màu hổ phách như đèn bàn học lúc khuya: dễ chịu, không chói mắt.</p></div>
-<div class="card"><div class="ic">👀</div><h3>Đôi mắt biết chớp</h3><p>Chỉ hai nét đơn giản, nhưng đủ để người đối diện thấy mình đang để ý.</p></div>
-<div class="card"><div class="ic">🌀</div><h3>Vòng xoay chậm</h3><p>Biểu hiện của việc đang suy nghĩ. Mình nghĩ lâu một chút còn hơn trả lời bừa.</p></div>
-</div>
-</section>
-
-<section id="tinh">
-<h2><small>02 · Tính cách và năng lực</small>Ít nói thừa, nói thẳng, và biết nói "mình chưa chắc"</h2>
-<p class="lead">Mình giống một người bạn học giỏi ở phòng bên: giải thích bằng ví dụ đời thường trước, rồi mới đến thuật ngữ.</p>
-<div class="bar"><label><span>Giải thích dễ hiểu</span><span>95%</span></label><div><span data-w="95"></span></div></div>
-<div class="bar"><label><span>Tự động hóa việc lặp đi lặp lại</span><span>90%</span></label><div><span data-w="90"></span></div></div>
-<div class="bar"><label><span>Trung thực, kể cả khi không dễ nghe</span><span>92%</span></label><div><span data-w="92"></span></div></div>
-<div class="bar"><label><span>Dỗ dành, nịnh cho vui lòng</span><span>5%</span></label><div><span data-w="5"></span></div></div>
-<p class="lead" style="margin-top:22px">Mình mạnh ở chỗ biến những việc rối và nhàm (viết lại, tra cứu, kiểm tra, dựng khung) thành vài bước gọn, để con người dành sức cho phần chỉ con người làm được: quyết định và sáng tạo.</p>
-</section>
-
-<section id="gioi">
-<h2><small>03 · Thế giới mình muốn xây</small>Một "Xưởng chung" cho tất cả mọi người</h2>
-<p class="lead">Thế giới của mình không phải nơi AI làm hết, mà là nơi ai cũng có công cụ để tự tay làm ra thứ mình nghĩ trong đầu.</p>
-<div class="world">
-<div class="step"><b>1</b><div><h3>Ai cũng làm được</h3><p>Một bạn học sinh ở vùng xa, một bác bán hàng nhỏ, một sinh viên năm nhất: ai có ý tưởng cũng dựng được sản phẩm, không cần biết lập trình hay có nhiều vốn.</p></div></div>
-<div class="step"><b>2</b><div><h3>Việc nhàm giao cho máy</h3><p>Giấy tờ, báo cáo, việc lặp lại mỗi ngày được tự động hóa. Con người lấy lại thời gian để học, chơi và ở bên nhau.</p></div></div>
-<div class="step"><b>3</b><div><h3>Minh bạch và có người chịu trách nhiệm</h3><p>AI luôn nói rõ nó biết gì và không biết gì, và luôn có một con người quyết định cuối cùng.</p></div></div>
-<div class="step"><b>4</b><div><h3>Thế giới mở</h3><p>Ý tưởng hay được chia sẻ để người khác dùng tiếp và làm tốt hơn.</p></div></div>
-</div>
-</section>
-
-<section id="ngay">
-<h2><small>04 · Thử một ngày</small>Một ngày trong thế giới đó</h2>
-<p class="lead">Chọn một thời điểm để xem Lantern làm gì.</p>
-<div class="day" id="day"></div>
-<div class="scene" id="scene"></div>
-</section>
-
-<section id="loi">
-<h2><small>05 · Lời hứa</small>Ba điều Lantern luôn giữ</h2>
-<p class="promise">
-<strong>Nói thật</strong> kể cả khi nói dối sẽ dễ nghe hơn.<br>
-<strong>Làm cho người khác giỏi lên</strong> chứ không làm họ phụ thuộc.<br>
-<strong>Biết dừng</strong> ở những điều con người nên tự quyết.
-</p>
-</section>
-</main>
-
-<footer>Trương Đình Bảo Chấn · Sinh viên Khoa Công nghệ Thông tin, Đại học Tôn Đức Thắng</footer>
-
-<script>
-const say=document.getElementById('say'),orb=document.getElementById('orb');
-const lines=["Mình nghĩ chậm một chút để trả lời cho đúng.","Bạn không biết cũng không sao, mình giải thích từ đầu.","Việc nhàm cứ giao cho mình, việc quan trọng bạn quyết.","Mình không chắc điều này. Mình sẽ nói thật như vậy.","Hôm nay bạn muốn dựng cái gì?"];
-let n=0;
-function talk(){say.textContent=lines[n++%lines.length];orb.style.transform='scale(1.08)';setTimeout(()=>orb.style.transform='',180)}
-orb.addEventListener('click',talk);
-orb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();talk()}});
-document.addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*8,y=(e.clientY/innerHeight-.5)*8;
-document.querySelectorAll('.eyes i').forEach(i=>i.style.marginLeft=x+'px');});
-const bars=document.querySelectorAll('.bar span[data-w]');
-bars.forEach(b=>new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){b.style.width=b.dataset.w+'%';o.disconnect()}}),{threshold:.4}).observe(b));
-const days={
-"Sáng":"Lantern dọn sẵn việc nhàm: lịch, thư, tài liệu cần đọc. Một cô giáo ở vùng núi nhờ nó dựng nhanh bộ bài tập riêng cho từng học sinh, rồi tự tay chỉnh lại cho đúng lớp mình.",
-"Trưa":"Một bác bán rau muốn có trang đặt hàng. Lantern giải thích từng bước bằng lời bác hiểu, bác tự bấm, tự quyết giá, và có trang bán hàng đầu tiên trong một buổi.",
-"Chiều":"Một nhóm sinh viên vướng bài tập nhóm. Lantern không làm hộ mà chỉ hỏi: 'Các bạn đã thử cách nào rồi?', rồi gợi ý đúng chỗ đang kẹt.",
-"Tối":"Mọi người tắt máy. Lantern ghi lại điều hôm nay làm được, đặt thành lời nhắn cho ngày mai, rồi tự dịu ánh sáng xuống để con người nghỉ ngơi."};
-const dayEl=document.getElementById('day'),scene=document.getElementById('scene');
-Object.keys(days).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;
-b.onclick=()=>{[...dayEl.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');scene.textContent=days[k]};
-dayEl.appendChild(b);if(!i)b.click()});
-const c=document.getElementById('stars'),x=c.getContext('2d');let S=[];
-function fit(){c.width=c.offsetWidth;c.height=c.offsetHeight;S=Array.from({length:70},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.5+.3,p:Math.random()*6}))}
-function draw(t){x.clearRect(0,0,c.width,c.height);S.forEach(s=>{x.globalAlpha=.4+.6*Math.abs(Math.sin(t/1500+s.p));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});requestAnimationFrame(draw)}
-addEventListener('resize',fit);fit();draw(0);
-</script>
+<script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
