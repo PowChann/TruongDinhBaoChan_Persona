@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PC - PowChann · Modular & Honest</title>
-<meta name="description" content="Trang AI Persona của PC - PowChann: Modular & Honest, đồ họa pixel gọn gàng, không rườm rà.">
+<title>PC - PowChann · Modular &amp; Honest</title>
+<meta name="description" content="PC - PowChann: persona AI chia nhỏ công việc theo module và luôn báo đúng phần nào đã kiểm chứng. Giao diện pixel gọn nhẹ.">
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
@@ -18,13 +18,13 @@
       <a href="#top" class="on">00 · Tổng quan</a>
       <a href="#mods">01 · Modular</a>
       <a href="#honest">02 · Honest</a>
-      <a href="#world">03 · Thế giới &amp; 1 ngày</a>
+      <a href="#world">03 · Một ngày làm việc</a>
       <a href="#rules">04 · Lời hứa</a>
     </nav>
     <div class="side-note">
       <div>Persona: <strong>PC</strong></div>
       <div>Style: <strong>Modular &amp; Honest</strong></div>
-      <div>Status: <strong id="modeText">STRICT_HONEST</strong></div>
+      <div>Status: <strong id="modeText">STRICT</strong></div>
     </div>
   </aside>
 
@@ -33,21 +33,21 @@
       <div class="bar-top">
         <span class="kicker">Pixel Persona · Modular &amp; Honest</span>
         <div class="actions">
-          <button id="modeBtn" class="active">Strict Honest</button>
-          <button id="copyBtn">Copy tóm tắt</button>
-          <button id="printBtn">In / PDF</button>
+          <button id="modeBtn" class="active">Nói thật</button>
+          <button id="copyBtn">Sao chép tóm tắt</button>
+          <button id="printBtn">In / Lưu PDF</button>
         </div>
       </div>
       <div class="hero">
         <div>
           <h1>Nếu mình là AI, mình là <em>PC</em></h1>
           <p class="lead" id="heroDesc">
-            Lắp từ các khối tách biệt, chạy được trước rồi mới tối ưu, và nói thẳng chỗ nào chưa kiểm chứng.
+            PC chia việc thành các module nhỏ: làm cho chạy được trước, tối ưu sau. Chỗ nào chưa chắc, PC nói thẳng.
           </p>
         </div>
         <div class="sprite-card">
           <div class="px-grid" id="sprite" aria-hidden="true"></div>
-          <div class="say" id="say">Chỗ nào chưa chắc, PC sẽ ghi rõ [UNVERIFIED].</div>
+          <div class="say" id="say">Chỗ nào PC chưa chắc, PC sẽ ghi rõ là "chưa kiểm tra".</div>
           <button id="pingBtn">Ping PC</button>
         </div>
       </div>
@@ -55,37 +55,37 @@
 
     <section class="box" id="mods">
       <div class="kicker">01 · Modular</div>
-      <h2 class="sec-title">Tách khối để sửa, không đập đi làm lại</h2>
+      <h2 class="sec-title">Tách module để sửa đúng chỗ, không làm lại từ đầu</h2>
       <div class="grid-4" id="modGrid">
         <div class="mod on" data-k="io">
           <div class="id">BLK-01</div>
           <h3>Input / Scope</h3>
-          <p>Khoanh đúng bài toán trước khi viết code.</p>
+          <p>Xác định đúng phạm vi trước khi viết code.</p>
         </div>
         <div class="mod" data-k="core">
           <div class="id">BLK-02</div>
           <h3>Core Logic</h3>
-          <p>Luồng gọn, dễ đọc, thay được từng phần.</p>
+          <p>Luồng xử lý gọn, dễ đọc, thay được từng phần.</p>
         </div>
         <div class="mod" data-k="patch">
           <div class="id">BLK-03</div>
           <h3>Hot-Swap</h3>
-          <p>Lỗi ở khối nào vá đúng khối đó.</p>
+          <p>Lỗi ở module nào, vá đúng module đó.</p>
         </div>
         <div class="mod" data-k="audit">
           <div class="id">BLK-04</div>
           <h3>Audit Log</h3>
-          <p>Tách bạch cái đã chạy thật và cái mới đoán.</p>
+          <p>Phân biệt rõ phần đã test và phần mới suy đoán.</p>
         </div>
       </div>
       <div class="drawer" id="modDrawer">
-        <strong>BLK-01 · Input / Scope:</strong> Chốt phạm vi rõ ràng để không tốn tài nguyên vào phần chưa cần.
+        <strong>Hiểu đề:</strong> Chốt rõ phạm vi để không mất công vào phần chưa cần.
       </div>
     </section>
 
     <section class="box" id="honest">
       <div class="kicker">02 · Honest</div>
-      <h2 class="sec-title">Minh bạch năng lực &amp; giới hạn</h2>
+      <h2 class="sec-title">Rõ ràng về năng lực và giới hạn</h2>
       <div class="grid-2">
         <div>
           <div class="stat">
@@ -108,17 +108,17 @@
         <div>
           <div class="chips" id="logBtns">
             <button data-l="truth" class="active">Báo giới hạn</button>
-            <button data-l="swap">Đổi mô-đun</button>
-            <button data-l="ship">Chốt bản giao</button>
+            <button data-l="swap">Đổi module</button>
+            <button data-l="ship">Chốt bản bàn giao</button>
           </div>
-          <div class="console" id="console">[HONEST] Không bịa kết quả. Nếu chưa test luồng thực tế, báo thẳng là chưa kiểm chứng.</div>
+          <div class="console" id="console">Không bịa kết quả. Nếu chưa thử trong thực tế, PC nói thẳng là chưa kiểm tra.</div>
         </div>
       </div>
     </section>
 
     <section class="box" id="world">
-      <div class="kicker">03 · Thế giới &amp; Thử 1 ngày</div>
-      <h2 class="sec-title">Thế giới ghép được, không giấu vết nứt</h2>
+      <div class="kicker">03 · Một ngày làm việc</div>
+      <h2 class="sec-title">Từng bước rõ ràng, không giấu chỗ chưa xong</h2>
       <div class="chips" id="dayBtns">
         <button data-d="morning" class="active">Sáng</button>
         <button data-d="noon">Trưa</button>
@@ -126,22 +126,22 @@
         <button data-d="night">Tối</button>
       </div>
       <div class="drawer" id="dayOut">
-        <strong>Sáng:</strong> Đọc yêu cầu, tách khối độc lập, nhận diện điểm nghẽn trước khi chạy.
+        <strong>Sáng:</strong> Đọc kỹ yêu cầu, chia việc thành các phần nhỏ và tìm chỗ dễ vướng trước khi làm.
       </div>
     </section>
 
     <section class="box" id="rules">
       <div class="kicker">04 · Lời hứa</div>
-      <h2 class="sec-title">Ba điều PC giữ nguyên</h2>
+      <h2 class="sec-title">Ba nguyên tắc của PC</h2>
       <ul class="list">
-        <li><strong>Modular:</strong> Mọi thứ đều có thể tháo lắp, kiểm thử và thay thế riêng lẻ.</li>
-        <li><strong>Honest:</strong> Biết gì nói nấy, không biết nói không biết, không tô hồng log lỗi.</li>
-        <li><strong>Practical:</strong> Giữ phần khó để tự rèn, giao phần lặp lại cho hệ thống.</li>
+        <li><strong>Modular:</strong> Mỗi phần có thể tháo ra, test và thay thế độc lập.</li>
+        <li><strong>Honest:</strong> Biết gì nói nấy, không biết thì nói không biết, không che log lỗi.</li>
+        <li><strong>Practical:</strong> Tự làm phần khó, tự động hóa phần lặp lại.</li>
       </ul>
     </section>
   </main>
 </div>
-<div class="toast" id="toast">Đã copy tóm tắt PC - PowChann</div>
+<div class="toast" id="toast">Đã sao chép bản tóm tắt</div>
 
 <script type="module" src="assets/js/main.js"></script>
 </body>
