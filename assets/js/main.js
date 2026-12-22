@@ -7,6 +7,7 @@ import {
   DAY_SCENES,
   SUMMARY_TEXT
 } from "./data.js";
+import { PROFILE, PROJECTS, SKILLS, EDUCATION } from "./portfolio.js";
 
 function renderSprite() {
   const spriteEl = document.getElementById("sprite");
@@ -123,6 +124,73 @@ function initNavHighlight() {
   sections.forEach((sec) => observer.observe(sec));
 }
 
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function tagList(items) {
+  const wrap = el("div", "tags");
+  items.forEach((t) => wrap.appendChild(el("span", "tag", t)));
+  return wrap;
+}
+
+const PF_VIEWS = {
+  projects() {
+    const grid = el("div", "grid-2");
+    PROJECTS.forEach((p) => {
+      const card = el("article", "pf-card");
+      card.append(el("h3", "", p.name), el("div", "pf-meta", p.meta), el("p", "", p.desc), tagList(p.stack));
+      grid.appendChild(card);
+    });
+    return grid;
+  },
+  skills() {
+    const grid = el("div", "grid-2");
+    SKILLS.forEach((g) => {
+      const card = el("div", "pf-card");
+      card.append(el("h3", "", g.group), tagList(g.items));
+      grid.appendChild(card);
+    });
+    return grid;
+  },
+  education() {
+    const card = el("div", "pf-card");
+    card.append(
+      el("h3", "", EDUCATION.school),
+      el("div", "pf-meta", EDUCATION.major),
+      el("p", "", EDUCATION.period),
+      el("p", "", `${EDUCATION.gpa} · ${EDUCATION.english}`),
+      el("div", "pf-meta", "Môn liên quan"),
+      tagList(EDUCATION.courses)
+    );
+    return card;
+  }
+};
+
+function initPortfolio() {
+  const panel = document.getElementById("pfPanel");
+  if (!panel) return;
+
+  document.getElementById("pfName").textContent = `${PROFILE.name} · ${PROFILE.role}`;
+  document.getElementById("pfIntro").textContent = `${PROFILE.intro} (${PROFILE.location})`;
+
+  const links = document.getElementById("pfLinks");
+  PROFILE.links.forEach((l) => {
+    const a = el("a", "", l.label);
+    a.href = l.href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    links.appendChild(a);
+  });
+
+  const show = (key) => panel.replaceChildren(PF_VIEWS[key]());
+  show("projects");
+  bindGroup("#pfTabs button", (btn) => show(btn.dataset.t));
+}
+
 renderSprite();
 initModeToggle();
 initPing();
@@ -135,5 +203,6 @@ bindGroup("#dayBtns button", (btn) => {
   const dayOut = document.getElementById("dayOut");
   if (dayOut) dayOut.innerHTML = DAY_SCENES[btn.dataset.d] || "";
 });
+initPortfolio();
 initCopyAndPrint();
 initNavHighlight();
