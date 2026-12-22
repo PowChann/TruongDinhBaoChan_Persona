@@ -318,6 +318,69 @@ h1 em {
   font-size: 14px;
 }
 
+.pf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+
+.pf-links a {
+  color: var(--ink);
+  font-size: 13px;
+  text-decoration: none;
+  padding: 7px 12px;
+  background: var(--panel2);
+  border: 2px solid var(--line);
+}
+
+.pf-links a:hover {
+  border-color: var(--amber);
+}
+
+.pf-card {
+  background: var(--panel2);
+  border: 2px solid var(--line);
+  padding: 14px;
+}
+
+.pf-card:hover {
+  border-color: var(--mint);
+}
+
+.pf-card h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.pf-card p {
+  margin: 8px 0;
+  font-size: 13.5px;
+  color: var(--mute);
+}
+
+.pf-meta {
+  font-size: 11px;
+  color: var(--mint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tag {
+  font-size: 11.5px;
+  padding: 2px 7px;
+  background: #0e1322;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
 .toast {
   position: fixed;
   right: 16px;
